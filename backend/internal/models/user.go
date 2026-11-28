@@ -3,12 +3,12 @@ package models
 import "time"
 
 type User struct {
-    ID        int64     `json:"id"`
-    Name      string    `json:"name"`
-    Email     string    `json:"email"`
-    Password  string    `json:"password,omitempty"`
-    Phone     string    `json:"phone"`
-    Role      string    `json:"role"`
+    ID        int64     `gorm:"primaryKey;autoIncrement" json:"id"`
+    Name      string    `gorm:"size:100;not null" json:"name"`
+    Email     string    `gorm:"size:150;uniqueIndex;not null" json:"email"`
+    Password  string    `gorm:"not null" json:"-"`
+    Phone     string    `gorm:"size:20" json:"phone"`
+    Role      string    `gorm:"size:20;not null;default:driver" json:"role"`
     CreatedAt time.Time `json:"created_at"`
     UpdatedAt time.Time `json:"updated_at"`
 }
