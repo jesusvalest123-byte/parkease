@@ -5,6 +5,8 @@ import (
 	"gorm.io/gorm"
 
 	"parkease/backend/internal/handlers"
+	"parkease/backend/internal/middleware"
+
 )
 
 func UserRoutes(app *fiber.App, db *gorm.DB) {
@@ -20,4 +22,5 @@ func UserRoutes(app *fiber.App, db *gorm.DB) {
 
 	api.Post("/register", userHandler.Register)
 	api.Post("/login", authHandler.Login)
+	api.Get("/", middleware.AuthRequired(), userHandler.GetAll)
 }

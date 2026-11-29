@@ -115,3 +115,33 @@ func (h *UserHandler) Register(c fiber.Ctx) error {
 		},
 	})
 }
+
+
+func (h *UserHandler) GetAll(c fiber.Ctx) error {
+	// Verificar que el usuario sea administrador.
+	if c.Locals("role") != "admin" {
+		return c.Status(403).JSON(fiber.Map{
+			"success": false,
+			"message": "No tienes permisos para consultar los usuarios",
+		})
+	}
+
+	var users []models.User
+
+	if err := h.DB.
+		Select("id", "name", "email", "phone", "role", "created_at").
+		Order("created_at DESC").
+		Find(&users).Error; err != nil {
+		return c.Status(500).JSON(fiber.Map{
+			"success": false,
+			"message": "No se pudieron consultar los usuarios",
+		})
+	}
+
+	return c.JSON(fiber.Map{
+		"success": true,
+		"total":   len(users),
+		"users":   users,
+	})
+}
+

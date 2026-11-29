@@ -1,4 +1,3 @@
-
 package models
 
 import "time"
@@ -19,5 +18,5 @@ type ParkingLot struct {
 	CreatedAt   time.Time `json:"created_at"`
 	UpdatedAt   time.Time `json:"updated_at"`
 
-	Owner User `gorm:"foreignKey:OwnerID" json:"-"`
+	Owner User `gorm:"foreignKey:OwnerID" json:"owner"`
 }

@@ -275,39 +275,21 @@ func (h *ReservationHandler) Cancel(c fiber.Ctx) error {
 			return err
 		}
 
-		// Cancelar la comisión asociada a la reserva.
-var commission models.Commission
+        // Cancelar la comisión asociada a la reserva.
+        var commission models.Commission
 
-err := tx.Where("reservation_id = ?", reservation.ID).
-    First(&commission).Error
+        err := tx.Where("reservation_id = ?", reservation.ID).
+            First(&commission).Error
 
-	if err == nil {
-    commission.Status = "cancelled"
+        if err == nil {
+            commission.Status = "cancelled"
 
-    if err := tx.Save(&commission).Error; err != nil {
-        return err
-    }
-
-	// Cancelar la comisión asociada a la reserva.
-var commission models.Commission
-
-err := tx.Where("reservation_id = ?", reservation.ID).
-    First(&commission).Error
-
-if err == nil {
-    commission.Status = "cancelled"
-
-    if err := tx.Save(&commission).Error; err != nil {
-        return err
-    }
-} else if err != gorm.ErrRecordNotFound {
-    return err
- }
-
-	} else if err != gorm.ErrRecordNotFound {
-    return err
-}
-
+            if err := tx.Save(&commission).Error; err != nil {
+                return err
+            }
+        } else if err != gorm.ErrRecordNotFound {
+            return err
+        }
 		return nil
 	})
 

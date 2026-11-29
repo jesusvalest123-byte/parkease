@@ -16,6 +16,7 @@ func ParkingLotRoutes(app *fiber.App, db *gorm.DB) {
 
 	api.Post("/", middleware.AuthRequired(), parkingHandler.Create)
 	api.Get("/", parkingHandler.GetAll)
+	api.Get("/my-parking-lots", middleware.AuthRequired(), parkingHandler.GetMyParkingLots)
 
 	api.Post("/spaces", middleware.AuthRequired(), spaceHandler.Create)
 	api.Get("/:id/spaces", spaceHandler.GetByParkingLot)

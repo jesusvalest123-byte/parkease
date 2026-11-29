@@ -14,7 +14,9 @@ type Reservation struct {
 	CreatedAt      time.Time `json:"created_at"`
 	UpdatedAt      time.Time `json:"updated_at"`
 
-	User         User         `gorm:"foreignKey:UserID" json:"-"`
-	ParkingLot   ParkingLot   `gorm:"foreignKey:ParkingLotID" json:"-"`
-	ParkingSpace ParkingSpace `gorm:"foreignKey:ParkingSpaceID" json:"-"`
+
+	User         User         `gorm:"foreignKey:UserID" json:"user"`
+	ParkingLot   ParkingLot   `gorm:"foreignKey:ParkingLotID" json:"parking_lot"`
+	ParkingSpace ParkingSpace `gorm:"foreignKey:ParkingSpaceID" json:"parking_space"`
+	
 }

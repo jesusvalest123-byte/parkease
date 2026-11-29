@@ -16,5 +16,5 @@ type Commission struct {
 	UpdatedAt      time.Time `json:"updated_at"`
 
 	Reservation Reservation `gorm:"foreignKey:ReservationID" json:"-"`
-	ParkingLot  ParkingLot  `gorm:"foreignKey:ParkingLotID" json:"-"`
+	ParkingLot  ParkingLot  `gorm:"foreignKey:ParkingLotID" json:"parking_lot"`
 }

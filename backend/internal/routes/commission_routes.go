@@ -14,5 +14,6 @@ func CommissionRoutes(app *fiber.App, db *gorm.DB) {
 	api := app.Group("/api/commissions")
 
 	api.Get("/my-commissions", middleware.AuthRequired(), commissionHandler.GetMyCommissions)
+	api.Get("/", middleware.AuthRequired(), commissionHandler.GetAll)
 	api.Put("/:id/pay", middleware.AuthRequired(), commissionHandler.MarkAsPaid)
 }

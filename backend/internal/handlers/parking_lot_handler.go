@@ -110,8 +110,11 @@ func (h *ParkingLotHandler) Create(c fiber.Ctx) error {
 func (h *ParkingLotHandler) GetAll(c fiber.Ctx) error {
 	var parkingLots []models.ParkingLot
 
-		query := h.DB.Where("is_active = ?", true)
-		locality := strings.TrimSpace(c.Query("locality"))
+	query := h.DB.
+		Preload("Owner").
+		Where("is_active = ?", true)
+
+	locality := strings.TrimSpace(c.Query("locality"))
 
 	if locality != "" {
 		query = query.Where("LOWER(locality) = LOWER(?)", locality)
@@ -121,6 +124,34 @@ func (h *ParkingLotHandler) GetAll(c fiber.Ctx) error {
 		return c.Status(500).JSON(fiber.Map{
 			"success": false,
 			"message": "No se pudieron consultar los parqueaderos",
+		})
+	}
+
+	return c.JSON(fiber.Map{
+		"success":      true,
+		"total":        len(parkingLots),
+		"parking_lots": parkingLots,
+	})
+}
+
+func (h *ParkingLotHandler) GetMyParkingLots(c fiber.Ctx) error {
+	var ownerID int64
+
+	if _, err := fmt.Sscan(fmt.Sprint(c.Locals("user_id")), &ownerID); err != nil || ownerID <= 0 {
+		return c.Status(401).JSON(fiber.Map{
+			"success": false,
+			"message": "No se pudo identificar al propietario",
+		})
+	}
+
+	var parkingLots []models.ParkingLot
+
+	if err := h.DB.Where("owner_id = ?", ownerID).
+		Order("created_at DESC").
+		Find(&parkingLots).Error; err != nil {
+		return c.Status(500).JSON(fiber.Map{
+			"success": false,
+			"message": "No se pudieron consultar tus parqueaderos",
 		})
 	}
 
